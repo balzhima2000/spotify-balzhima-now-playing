@@ -1,7 +1,6 @@
 const client_id = process.env.9d330ee8a1e246c4b09f872446d98175;
 const client_secret = process.env.b45661c608c0421fa1f86cc13af20044;
-const refresh_token = process.env.BQBYkdtP2wfnCBp0kul5CQcpY5s-fuzEFbDS6THiakK0aOu0ytO89lK0juQGRajI3wksBKDsccNZMAwGqgHOrJ80dRgAZWTANuwF3TMS-01DhWjJeByaqmNupMH_2iWYavI3fs3U8bx1edmX8cAq0zGg1N-TanhF3_T3NqtgYCHVEbAL-tGXNjZqLv-ipa9cGK5qHskzRORo_kAr2oRdymP6Yj8Nn01UzlyqGixeDAjGLy58AvIORBMg8_kUdMQ","token_type":"Bearer","expires_in":3600,"refresh_token":"AQDOw4E5TNwvHeQcS_XhVgrMxBp44GWOEaDHBylTGSZsqxz9hLkBn4f3AJCHeSg49PaJ2era5dmBoFcNrZLAvlYF8G_1ujaNG3K6sGhtVgz5MKsLhWkqtea0CO3QfdxfX6I;
-
+const refresh_token = process.env.AQDOw4E5TNwvHeQcS_XhVgrMxBp44GWOEaDHBylTGSZsqxz9hLkBn4f3AJCHeSg49PaJ2era5dmBoFcNrZLAvlYF8G_1ujaNG3K6sGhtVgz5MKsLhWkqtea0CO3QfdxfX6I;
 const getAccessToken = async () => {
   const res = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
