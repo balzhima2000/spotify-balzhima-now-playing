@@ -1,6 +1,6 @@
-const client_id = process.env.9d330ee8a1e246c4b09f872446d98175;
-const client_secret = process.env.b45661c608c0421fa1f86cc13af20044;
-const refresh_token = process.env.AQDOw4E5TNwvHeQcS_XhVgrMxBp44GWOEaDHBylTGSZsqxz9hLkBn4f3AJCHeSg49PaJ2era5dmBoFcNrZLAvlYF8G_1ujaNG3K6sGhtVgz5MKsLhWkqtea0CO3QfdxfX6I;
+const client_id = process.env.SPOTIFY_CLIENT_ID;
+const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
+const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN;
 const getAccessToken = async () => {
   const res = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
