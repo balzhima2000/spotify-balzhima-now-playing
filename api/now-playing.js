@@ -11,7 +11,11 @@ const getAccessToken = async () => {
     },
     body: `grant_type=refresh_token&refresh_token=${refresh_token}`,
   });
-  return res.json();
+  const data = await res.json();
+  if (!res.ok || !data.access_token) {
+    throw new Error(`Spotify token refresh failed (${res.status}): ${data.error || "unknown"} ${data.error_description || ""}`.trim());
+  }
+  return data;
 };
 
 export default async function handler(req, res) {
@@ -40,6 +44,9 @@ export default async function handler(req, res) {
     const recentRes = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=1", {
       headers: { Authorization: `Bearer ${access_token}` },
     });
+    if (!recentRes.ok) {
+      throw new Error(`Spotify recently-played failed (${recentRes.status}): ${await recentRes.text()}`);
+    }
     const recent = await recentRes.json();
 
     if (!recent.items || recent.items.length === 0) {
